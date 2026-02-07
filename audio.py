@@ -32,9 +32,11 @@ class DepthSonifier:
         # Apply the filter using sosfilt
         return signal.sosfilt(sos, data)
 
-    def _depth_to_amplitude(self, depth_val, max_depth):
-        norm_depth = 1.0 - np.clip(depth_val / max_depth, 0, 1)
-        return norm_depth ** 2 
+    def _depth_to_amplitude(self, depth_val):
+        # Inverse relationship: closer = exponentially louder
+        # epsilon prevents extreme amplification at zero distance
+        epsilon = 0.3  # Tunable: higher = more gentle, lower = more extreme
+        return 1.0 / (depth_val + epsilon) 
 
     def _get_stereo_panning(self, col_index):
         pan = col_index / (self.grid_cols - 1)
@@ -76,7 +78,7 @@ class DepthSonifier:
                 tone = self._apply_low_pass(tone, cutoff)
                 
                 # 5. Apply Depth Amplitude
-                amp = self._depth_to_amplitude(avg_depth, max_depth)
+                amp = self._depth_to_amplitude(avg_depth)
                 envelope = np.sin(np.pi * np.arange(len(self.t)) / len(self.t))
                 tone = tone * amp * envelope
                 
@@ -90,7 +92,5 @@ class DepthSonifier:
         audio_out_r = np.concatenate(full_audio_right)
         stereo_signal = np.vstack((audio_out_l, audio_out_r)).T
         
-        if np.max(np.abs(stereo_signal)) > 0:
-            stereo_signal = stereo_signal / np.max(np.abs(stereo_signal))
-
+        # No normalization - preserve metric amplitude relationship
         sd.play(stereo_signal, self.fs)

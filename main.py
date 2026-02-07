@@ -45,7 +45,7 @@ while True:
     # Move back to CPU and convert to numpy
     depth_map = depth.squeeze().detach().cpu().numpy()
 
-    sonifier.sonify_depth_map(depth_map, max_depth=5.0)
+    sonifier.sonify_depth_map(depth_map)
     
     # Normalize for visualization (actual depth values in meters -> 0-255)
     depth_min, depth_max = depth_map.min(), depth_map.max()
@@ -61,7 +61,7 @@ while True:
     combined = np.hstack((frame, depth_colored))
     
     # Show with OpenCV (no matplotlib threading issues)
-    cv2.imshow('Left: Camera | Right: Depth (press q to quit)', combined)
+    cv2.imshow('Left: Camera | Right: Depth (press q to quit)', depth_colored)
     
     if cv2.waitKey(1) & 0xFF == ord('q'):
         break
