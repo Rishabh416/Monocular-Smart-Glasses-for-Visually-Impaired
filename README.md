@@ -178,23 +178,7 @@ Contributions are welcome! To contribute:
 
 ## 📄 License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
 
 **Note**: The Depth Pro model weights from Apple may have their own licensing terms. Please refer to the [official Depth Pro repository](https://github.com/apple/ml-depth-pro) for details.
 
----
-
-## 👤 Acknowledgments
-
-- **Apple ML Research**: For open-sourcing the Depth Pro model
-
----
-
-## 📞 Support
-
-For issues, questions, or suggestions:
-- **Open an Issue**: Use the GitHub issue tracker
-- **Discussions**: Join community discussions for feature requests
-- **Documentation**: Refer to inline code comments for implementation details
-
----
